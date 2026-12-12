@@ -2,14 +2,14 @@
 
 Experimental, manual agmsg messaging for Pi. The `pi` agent-type plugin lets agmsg register Pi as Pi rather than misidentifying it as another CLI. The Pi extension provides `/agmsg` commands. This does not enable automatic inbox delivery, spawning, or a Herdr-specific integration.
 
-Requires Pi with the `@earendil-works/pi-coding-agent` extension API, Bash, and an installed agmsg (`~/.agents/skills/agmsg`). Developed against Pi 0.87.1 and agmsg v1.4.2-2-g1c29174 on Linux.
+Requires Pi with the `@earendil-works/pi-coding-agent` extension API, Bash, and an installed agmsg (`~/.agents/skills/agmsg`). Verified against Pi 1.10.0 and agmsg 1.9.5.
 
 ## Try it
 
-First review `plugins/types/pi/` (agmsg external drivers are trusted shell code). Run these commands in each terminal whose agent must recognize the `pi` type:
+First review `types/pi/` (agmsg external drivers are trusted shell code). Either install the plugin via `agmsg plugin install` (agmsg 1.9+), copy `types/pi/` into `~/.agents/skills/agmsg/plugins/types/pi/`, or point `AGMSG_PLUGIN_DIRS` at this repo in each terminal whose agent must recognize the `pi` type:
 
 ```bash
-export AGMSG_PLUGIN_DIRS="$HOME/clones/labs/pi-agmsg/plugins"
+export AGMSG_PLUGIN_DIRS="$HOME/clones/labs/pi-agmsg"
 ~/.agents/skills/agmsg/scripts/plugin.sh list
 ~/.agents/skills/agmsg/scripts/plugin.sh trust types/pi
 ~/.agents/skills/agmsg/scripts/plugin.sh list

@@ -13,7 +13,7 @@ test('Pi plugin and command exchange messages through a disposable agmsg install
   const previous = { HOME: process.env.HOME, AGMSG_PLUGIN_DIRS: process.env.AGMSG_PLUGIN_DIRS };
   try {
     process.env.HOME = home;
-    process.env.AGMSG_PLUGIN_DIRS = join(root, 'plugins');
+    process.env.AGMSG_PLUGIN_DIRS = root;
     const env = { ...process.env, AGMSG_SELF_NAME: 'off' };
     execFileSync('bash', [join(upstream, 'install.sh'), '--cmd', 'agmsg', '--agent-type', 'cursor'], { env });
     const scripts = join(home, '.agents/skills/agmsg/scripts');
@@ -34,7 +34,7 @@ test('Pi plugin and command exchange messages through a disposable agmsg install
     assert.match(run('team.sh', 'trial'), /pi-one \(pi\)/);
     run('join.sh', 'trial', 'claude-one', 'claude-code', home);
     await agmsg('send claude-one --flag `literal` 雪\nsecond line');
-    assert.match(run('inbox.sh', 'trial', 'claude-one'), /--flag `literal` 雪\\nsecond line/);
+    assert.match(run('inbox.sh', 'trial', 'claude-one'), /--flag `literal` 雪\n\s+second line/);
     run('join.sh', 'trial', 'send', 'cursor', home);
     await agmsg('send send recipient-name-also-command');
     assert.match(run('inbox.sh', 'trial', 'send'), /pi-one: recipient-name-also-command/);
